@@ -1,11 +1,4 @@
 import { useState } from 'react';
-import {
-  getDownloadURL,
-  getStorage,
-  ref,
-  uploadBytesResumable,
-} from 'firebase/storage';
-import { app } from '../firebase';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
@@ -31,58 +24,41 @@ export default function CreateListing() {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
-  console.log(formData);
-  const handleImageSubmit = (e) => {
+
+  const handleImageSubmit = async (e) => {
     if (files.length > 0 && files.length + formData.imageUrls.length < 7) {
       setUploading(true);
       setImageUploadError(false);
-      const promises = [];
-
+      const data = new FormData();
       for (let i = 0; i < files.length; i++) {
-        promises.push(storeImage(files[i]));
+        data.append('images', files[i]);
       }
-      Promise.all(promises)
-        .then((urls) => {
-          setFormData({
-            ...formData,
-            imageUrls: formData.imageUrls.concat(urls),
-          });
-          setImageUploadError(false);
-          setUploading(false);
-        })
-        .catch((err) => {
-          setImageUploadError('Image upload failed (2 mb max per image)');
-          setUploading(false);
+
+      try {
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          body: data,
         });
+        const urls = await res.json();
+        if (!res.ok) {
+          setImageUploadError('Image upload failed');
+          setUploading(false);
+          return;
+        }
+        setFormData({
+          ...formData,
+          imageUrls: formData.imageUrls.concat(urls),
+        });
+        setImageUploadError(false);
+        setUploading(false);
+      } catch (error) {
+        setImageUploadError('Image upload failed (2 MB max per image)');
+        setUploading(false);
+      }
     } else {
       setImageUploadError('You can only upload 6 images per listing');
       setUploading(false);
     }
-  };
-
-  const storeImage = async (file) => {
-    return new Promise((resolve, reject) => {
-      const storage = getStorage(app);
-      const fileName = new Date().getTime() + file.name;
-      const storageRef = ref(storage, fileName);
-      const uploadTask = uploadBytesResumable(storageRef, file);
-      uploadTask.on(
-        'state_changed',
-        (snapshot) => {
-          const progress =
-            (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-          console.log(`Upload is ${progress}% done`);
-        },
-        (error) => {
-          reject(error);
-        },
-        () => {
-          getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
-            resolve(downloadURL);
-          });
-        }
-      );
-    });
   };
 
   const handleRemoveImage = (index) => {
@@ -153,9 +129,10 @@ export default function CreateListing() {
       setLoading(false);
     }
   };
+
   return (
     <main className='p-3 max-w-4xl mx-auto'>
-      <h1 className='text-3xl font-semibold text-center my-7'>
+      <h1 className='text-3xl font-semibold text-center my-7 text-slate-100'>
         Create a Listing
       </h1>
       <form onSubmit={handleSubmit} className='flex flex-col sm:flex-row gap-4'>
@@ -163,7 +140,7 @@ export default function CreateListing() {
           <input
             type='text'
             placeholder='Name'
-            className='border p-3 rounded-lg'
+            className='border bg-slate-900 border-slate-700 text-slate-100 p-3 rounded-lg focus:outline-none focus:border-slate-500'
             id='name'
             maxLength='62'
             minLength='10'
@@ -172,9 +149,8 @@ export default function CreateListing() {
             value={formData.name}
           />
           <textarea
-            type='text'
             placeholder='Description'
-            className='border p-3 rounded-lg'
+            className='border bg-slate-900 border-slate-700 text-slate-100 p-3 rounded-lg focus:outline-none focus:border-slate-500'
             id='description'
             required
             onChange={handleChange}
@@ -183,65 +159,65 @@ export default function CreateListing() {
           <input
             type='text'
             placeholder='Address'
-            className='border p-3 rounded-lg'
+            className='border bg-slate-900 border-slate-700 text-slate-100 p-3 rounded-lg focus:outline-none focus:border-slate-500'
             id='address'
             required
             onChange={handleChange}
             value={formData.address}
           />
-          <div className='flex gap-6 flex-wrap'>
-            <div className='flex gap-2'>
+          <div className='flex gap-6 flex-wrap text-slate-300'>
+            <div className='flex gap-2 items-center'>
               <input
                 type='checkbox'
                 id='sale'
-                className='w-5'
+                className='w-5 accent-slate-600'
                 onChange={handleChange}
                 checked={formData.type === 'sale'}
               />
               <span>Sell</span>
             </div>
-            <div className='flex gap-2'>
+            <div className='flex gap-2 items-center'>
               <input
                 type='checkbox'
                 id='rent'
-                className='w-5'
+                className='w-5 accent-slate-600'
                 onChange={handleChange}
                 checked={formData.type === 'rent'}
               />
               <span>Rent</span>
             </div>
-            <div className='flex gap-2'>
+            <div className='flex gap-2 items-center'>
               <input
                 type='checkbox'
                 id='parking'
-                className='w-5'
+                className='w-5 accent-slate-600'
                 onChange={handleChange}
                 checked={formData.parking}
               />
               <span>Parking spot</span>
             </div>
-            <div className='flex gap-2'>
+            <div className='flex gap-2 items-center'>
               <input
                 type='checkbox'
                 id='furnished'
-                className='w-5'
+                className='w-5 accent-slate-600'
                 onChange={handleChange}
                 checked={formData.furnished}
               />
               <span>Furnished</span>
             </div>
-            <div className='flex gap-2'>
+            <div className='flex gap-2 items-center'>
               <input
                 type='checkbox'
                 id='offer'
-                className='w-5'
+                className='w-5 accent-slate-600'
                 onChange={handleChange}
                 checked={formData.offer}
               />
               <span>Offer</span>
             </div>
           </div>
-          <div className='flex flex-wrap gap-6'>
+          <div className='flex flex-wrap gap-6 text-slate-300'>
             <div className='flex items-center gap-2'>
               <input
                 type='number'
@@ -249,7 +225,7 @@ export default function CreateListing() {
                 min='1'
                 max='10'
                 required
-                className='p-3 border border-gray-300 rounded-lg'
+                className='p-3 bg-slate-900 border border-slate-700 rounded-lg text-slate-100'
                 onChange={handleChange}
                 value={formData.bedrooms}
               />
@@ -262,7 +238,7 @@ export default function CreateListing() {
                 min='1'
                 max='10'
                 required
-                className='p-3 border border-gray-300 rounded-lg'
+                className='p-3 bg-slate-900 border border-slate-700 rounded-lg text-slate-100'
                 onChange={handleChange}
                 value={formData.bathrooms}
               />
@@ -275,14 +251,14 @@ export default function CreateListing() {
                 min='50'
                 max='10000000'
                 required
-                className='p-3 border border-gray-300 rounded-lg'
+                className='p-3 bg-slate-900 border border-slate-700 rounded-lg text-slate-100'
                 onChange={handleChange}
                 value={formData.regularPrice}
               />
               <div className='flex flex-col items-center'>
                 <p>Regular price</p>
                 {formData.type === 'rent' && (
-                  <span className='text-xs'>($ / month)</span>
+                  <span className='text-xs text-slate-400'>($ / month)</span>
                 )}
               </div>
             </div>
@@ -294,15 +270,14 @@ export default function CreateListing() {
                   min='0'
                   max='10000000'
                   required
-                  className='p-3 border border-gray-300 rounded-lg'
+                  className='p-3 bg-slate-900 border border-slate-700 rounded-lg text-slate-100'
                   onChange={handleChange}
                   value={formData.discountPrice}
                 />
                 <div className='flex flex-col items-center'>
                   <p>Discounted price</p>
-
                   {formData.type === 'rent' && (
-                    <span className='text-xs'>($ / month)</span>
+                    <span className='text-xs text-slate-400'>($ / month)</span>
                   )}
                 </div>
               </div>
@@ -310,16 +285,16 @@ export default function CreateListing() {
           </div>
         </div>
         <div className='flex flex-col flex-1 gap-4'>
-          <p className='font-semibold'>
+          <p className='font-semibold text-slate-200'>
             Images:
-            <span className='font-normal text-gray-600 ml-2'>
+            <span className='font-normal text-slate-400 ml-2'>
               The first image will be the cover (max 6)
             </span>
           </p>
           <div className='flex gap-4'>
             <input
               onChange={(e) => setFiles(e.target.files)}
-              className='p-3 border border-gray-300 rounded w-full'
+              className='p-3 bg-slate-900 border border-slate-700 text-slate-300 rounded w-full'
               type='file'
               id='images'
               accept='image/*'
@@ -329,19 +304,19 @@ export default function CreateListing() {
               type='button'
               disabled={uploading}
               onClick={handleImageSubmit}
-              className='p-3 text-green-700 border border-green-700 rounded uppercase hover:shadow-lg disabled:opacity-80'
+              className='p-3 text-emerald-400 border border-emerald-600 rounded uppercase hover:shadow-lg disabled:opacity-80'
             >
               {uploading ? 'Uploading...' : 'Upload'}
             </button>
           </div>
-          <p className='text-red-700 text-sm'>
+          <p className='text-red-500 text-sm'>
             {imageUploadError && imageUploadError}
           </p>
           {formData.imageUrls.length > 0 &&
             formData.imageUrls.map((url, index) => (
               <div
                 key={url}
-                className='flex justify-between p-3 border items-center'
+                className='flex justify-between p-3 border border-slate-700 bg-slate-900 items-center rounded-lg'
               >
                 <img
                   src={url}
@@ -351,7 +326,7 @@ export default function CreateListing() {
                 <button
                   type='button'
                   onClick={() => handleRemoveImage(index)}
-                  className='p-3 text-red-700 rounded-lg uppercase hover:opacity-75'
+                  className='p-3 text-red-500 rounded-lg uppercase hover:opacity-75'
                 >
                   Delete
                 </button>
@@ -359,11 +334,11 @@ export default function CreateListing() {
             ))}
           <button
             disabled={loading || uploading}
-            className='p-3 bg-slate-700 text-white rounded-lg uppercase hover:opacity-95 disabled:opacity-80'
+            className='p-3 bg-slate-600 text-white rounded-lg uppercase hover:opacity-95 disabled:opacity-80'
           >
             {loading ? 'Creating...' : 'Create listing'}
           </button>
-          {error && <p className='text-red-700 text-sm'>{error}</p>}
+          {error && <p className='text-red-500 text-sm'>{error}</p>}
         </div>
       </form>
     </main>
