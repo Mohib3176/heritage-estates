@@ -23,14 +23,10 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 
-// Update CORS to allow both your main Vercel URL and preview URLs
+// Universal CORS configuration for production and preview deployments
 app.use(
   cors({
-    origin: [
-      'https://heritage-estates-rho.vercel.app',
-      'https://heritage-estates-o5ve212mz-mohibullahkhan3176-5698.vercel.app',
-      'https://heritage-estates-o5ve212mz.vercel.app'
-    ],
+    origin: true,
     credentials: true,
   })
 );

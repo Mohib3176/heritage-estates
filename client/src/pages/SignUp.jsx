@@ -23,6 +23,7 @@ export default function SignUp() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(formData),
+        credentials: 'include',
       });
       const data = await res.json();
       console.log(data);
@@ -36,7 +37,7 @@ export default function SignUp() {
       navigate('/sign-in');
     } catch (error) {
       setLoading(false);
-      setError(error.message);
+      setError('Failed to connect to server.');
     }
   };
   return (
