@@ -1,13 +1,14 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
+
 const firebaseConfig = {
-  apiKey: "AIzaSyDEznsOGnYiCZrdJT08IG_Pz5eho9OtQ6I",
-  authDomain: "mern-estate-f2797.firebaseapp.com",
-  projectId: "mern-estate-f2797",
-  storageBucket: "mern-estate-f2797.firebasestorage.app",
-  messagingSenderId: "263521195573",
-  appId: "1:263521195573:web:4ab0757b4c5720aa47037c"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
 export const app = initializeApp(firebaseConfig);

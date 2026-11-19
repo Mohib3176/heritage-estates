@@ -8,11 +8,15 @@ import {
 } from '../redux/user/userSlice';
 import OAuth from '../components/OAuth';
 
+// const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 export default function SignIn() {
   const [formData, setFormData] = useState({});
   const { loading, error } = useSelector((state) => state.user);
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -23,12 +27,12 @@ export default function SignIn() {
     e.preventDefault();
     try {
       dispatch(signInStart());
-      const res = await fetch('https://heritage-estates-production.up.railway.app/api/auth/signin', {
+      const res = await fetch(`/api/auth/signin`, {
+        body: JSON.stringify(formData),
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
         credentials: 'include',
       });
       const data = await res.json();

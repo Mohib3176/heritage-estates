@@ -132,15 +132,15 @@ export default function CreateListing() {
 
   return (
     <main className='p-3 max-w-4xl mx-auto'>
-      <h1 className='text-3xl font-semibold text-center my-7 text-slate-100'>
+      <h1 className='text-3xl font-bold text-center my-7 text-slate-700'>
         Create a Listing
       </h1>
-      <form onSubmit={handleSubmit} className='flex flex-col sm:flex-row gap-4'>
+      <form onSubmit={handleSubmit} className='flex flex-col sm:flex-row gap-6 bg-white p-6 rounded-lg shadow-md border border-slate-100'>
         <div className='flex flex-col gap-4 flex-1'>
           <input
             type='text'
             placeholder='Name'
-            className='border bg-slate-900 border-slate-700 text-slate-100 p-3 rounded-lg focus:outline-none focus:border-slate-500'
+            className='border border-slate-300 bg-white text-slate-700 placeholder-slate-400 p-3 rounded-lg focus:outline-none focus:border-slate-500 font-medium'
             id='name'
             maxLength='62'
             minLength='10'
@@ -150,7 +150,7 @@ export default function CreateListing() {
           />
           <textarea
             placeholder='Description'
-            className='border bg-slate-900 border-slate-700 text-slate-100 p-3 rounded-lg focus:outline-none focus:border-slate-500'
+            className='border border-slate-300 bg-white text-slate-700 placeholder-slate-400 p-3 rounded-lg focus:outline-none focus:border-slate-500 font-medium h-32 resize-none'
             id='description'
             required
             onChange={handleChange}
@@ -159,18 +159,18 @@ export default function CreateListing() {
           <input
             type='text'
             placeholder='Address'
-            className='border bg-slate-900 border-slate-700 text-slate-100 p-3 rounded-lg focus:outline-none focus:border-slate-500'
+            className='border border-slate-300 bg-white text-slate-700 placeholder-slate-400 p-3 rounded-lg focus:outline-none focus:border-slate-500 font-medium'
             id='address'
             required
             onChange={handleChange}
             value={formData.address}
           />
-          <div className='flex gap-6 flex-wrap text-slate-300'>
+          <div className='flex gap-6 flex-wrap text-slate-700 font-medium'>
             <div className='flex gap-2 items-center'>
               <input
                 type='checkbox'
                 id='sale'
-                className='w-5 accent-slate-600'
+                className='w-5 h-5 accent-slate-700 cursor-pointer'
                 onChange={handleChange}
                 checked={formData.type === 'sale'}
               />
@@ -180,7 +180,7 @@ export default function CreateListing() {
               <input
                 type='checkbox'
                 id='rent'
-                className='w-5 accent-slate-600'
+                className='w-5 h-5 accent-slate-700 cursor-pointer'
                 onChange={handleChange}
                 checked={formData.type === 'rent'}
               />
@@ -190,7 +190,7 @@ export default function CreateListing() {
               <input
                 type='checkbox'
                 id='parking'
-                className='w-5 accent-slate-600'
+                className='w-5 h-5 accent-slate-700 cursor-pointer'
                 onChange={handleChange}
                 checked={formData.parking}
               />
@@ -200,7 +200,7 @@ export default function CreateListing() {
               <input
                 type='checkbox'
                 id='furnished'
-                className='w-5 accent-slate-600'
+                className='w-5 h-5 accent-slate-700 cursor-pointer'
                 onChange={handleChange}
                 checked={formData.furnished}
               />
@@ -210,14 +210,14 @@ export default function CreateListing() {
               <input
                 type='checkbox'
                 id='offer'
-                className='w-5 accent-slate-600'
+                className='w-5 h-5 accent-slate-700 cursor-pointer'
                 onChange={handleChange}
                 checked={formData.offer}
               />
               <span>Offer</span>
             </div>
           </div>
-          <div className='flex flex-wrap gap-6 text-slate-300'>
+          <div className='flex flex-wrap gap-6 text-slate-700 font-medium'>
             <div className='flex items-center gap-2'>
               <input
                 type='number'
@@ -225,7 +225,7 @@ export default function CreateListing() {
                 min='1'
                 max='10'
                 required
-                className='p-3 bg-slate-900 border border-slate-700 rounded-lg text-slate-100'
+                className='p-3 border border-slate-300 bg-white rounded-lg text-slate-700 w-20 text-center font-semibold'
                 onChange={handleChange}
                 value={formData.bedrooms}
               />
@@ -238,7 +238,7 @@ export default function CreateListing() {
                 min='1'
                 max='10'
                 required
-                className='p-3 bg-slate-900 border border-slate-700 rounded-lg text-slate-100'
+                className='p-3 border border-slate-300 bg-white rounded-lg text-slate-700 w-20 text-center font-semibold'
                 onChange={handleChange}
                 value={formData.bathrooms}
               />
@@ -251,14 +251,14 @@ export default function CreateListing() {
                 min='50'
                 max='10000000'
                 required
-                className='p-3 bg-slate-900 border border-slate-700 rounded-lg text-slate-100'
+                className='p-3 border border-slate-300 bg-white rounded-lg text-slate-700 w-32 text-center font-semibold'
                 onChange={handleChange}
                 value={formData.regularPrice}
               />
-              <div className='flex flex-col items-center'>
-                <p>Regular price</p>
+              <div className='flex flex-col text-slate-700'>
+                <p className='font-semibold'>Regular price</p>
                 {formData.type === 'rent' && (
-                  <span className='text-xs text-slate-400'>($ / month)</span>
+                  <span className='text-xs text-gray-500'>($ / month)</span>
                 )}
               </div>
             </div>
@@ -270,14 +270,14 @@ export default function CreateListing() {
                   min='0'
                   max='10000000'
                   required
-                  className='p-3 bg-slate-900 border border-slate-700 rounded-lg text-slate-100'
+                  className='p-3 border border-slate-300 bg-white rounded-lg text-slate-700 w-32 text-center font-semibold'
                   onChange={handleChange}
                   value={formData.discountPrice}
                 />
-                <div className='flex flex-col items-center'>
-                  <p>Discounted price</p>
+                <div className='flex flex-col text-slate-700'>
+                  <p className='font-semibold'>Discounted price</p>
                   {formData.type === 'rent' && (
-                    <span className='text-xs text-slate-400'>($ / month)</span>
+                    <span className='text-xs text-gray-500'>($ / month)</span>
                   )}
                 </div>
               </div>
@@ -285,16 +285,16 @@ export default function CreateListing() {
           </div>
         </div>
         <div className='flex flex-col flex-1 gap-4'>
-          <p className='font-semibold text-slate-200'>
+          <p className='font-semibold text-slate-700'>
             Images:
-            <span className='font-normal text-slate-400 ml-2'>
+            <span className='font-normal text-gray-500 ml-2 text-sm'>
               The first image will be the cover (max 6)
             </span>
           </p>
-          <div className='flex gap-4'>
+          <div className='flex gap-4 items-center'>
             <input
               onChange={(e) => setFiles(e.target.files)}
-              className='p-3 bg-slate-900 border border-slate-700 text-slate-300 rounded w-full'
+              className='p-3 border border-slate-300 bg-white text-slate-700 rounded-lg w-full cursor-pointer file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200'
               type='file'
               id='images'
               accept='image/*'
@@ -304,29 +304,29 @@ export default function CreateListing() {
               type='button'
               disabled={uploading}
               onClick={handleImageSubmit}
-              className='p-3 text-emerald-400 border border-emerald-600 rounded uppercase hover:shadow-lg disabled:opacity-80'
+              className='p-3 text-green-700 font-semibold border border-green-700 rounded-lg uppercase hover:shadow-lg disabled:opacity-80 bg-white transition-all whitespace-nowrap'
             >
               {uploading ? 'Uploading...' : 'Upload'}
             </button>
           </div>
-          <p className='text-red-500 text-sm'>
+          <p className='text-red-700 font-medium text-sm'>
             {imageUploadError && imageUploadError}
           </p>
           {formData.imageUrls.length > 0 &&
             formData.imageUrls.map((url, index) => (
               <div
                 key={url}
-                className='flex justify-between p-3 border border-slate-700 bg-slate-900 items-center rounded-lg'
+                className='flex justify-between p-3 border border-slate-300 bg-white items-center rounded-lg shadow-sm'
               >
                 <img
                   src={url}
                   alt='listing image'
-                  className='w-20 h-20 object-contain rounded-lg'
+                  className='w-20 h-20 object-cover rounded-lg border border-slate-200'
                 />
                 <button
                   type='button'
                   onClick={() => handleRemoveImage(index)}
-                  className='p-3 text-red-500 rounded-lg uppercase hover:opacity-75'
+                  className='p-3 text-red-700 font-semibold rounded-lg uppercase hover:opacity-75 transition-all'
                 >
                   Delete
                 </button>
@@ -334,11 +334,11 @@ export default function CreateListing() {
             ))}
           <button
             disabled={loading || uploading}
-            className='p-3 bg-slate-600 text-white rounded-lg uppercase hover:opacity-95 disabled:opacity-80'
+            className='p-3 bg-slate-700 hover:bg-slate-800 text-white font-semibold rounded-lg uppercase tracking-wider transition-all shadow-md disabled:opacity-80 mt-auto'
           >
             {loading ? 'Creating...' : 'Create listing'}
           </button>
-          {error && <p className='text-red-500 text-sm'>{error}</p>}
+          {error && <p className='text-red-700 font-medium text-sm text-center'>{error}</p>}
         </div>
       </form>
     </main>
