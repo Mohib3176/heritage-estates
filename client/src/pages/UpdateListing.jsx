@@ -8,6 +8,7 @@ import {
 import { app } from '../firebase';
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export default function CreateListing() {
   const { currentUser } = useSelector((state) => state.user);

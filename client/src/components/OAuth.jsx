@@ -3,6 +3,7 @@ import { app } from '../firebase';
 import { useDispatch } from 'react-redux';
 import { signInSuccess } from '../redux/user/userSlice';
 import { useNavigate } from 'react-router-dom';
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export default function OAuth() {
   const dispatch = useDispatch();

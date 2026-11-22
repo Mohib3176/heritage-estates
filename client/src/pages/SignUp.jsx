@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import OAuth from '../components/OAuth';
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export default function SignUp() {
   const [formData, setFormData] = useState({});

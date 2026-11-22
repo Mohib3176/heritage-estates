@@ -5,6 +5,7 @@ import { Navigation } from 'swiper/modules';
 import SwiperCore from 'swiper';
 import 'swiper/css/bundle';
 import ListingItem from '../components/ListingItem';
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export default function Home() {
   const [offerListings, setOfferListings] = useState([]);
