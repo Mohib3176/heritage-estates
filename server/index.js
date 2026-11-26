@@ -1,4 +1,5 @@
 import express from 'express';
+import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -6,7 +7,6 @@ import userRouter from './routes/user.route.js';
 import authRouter from './routes/auth.route.js';
 import listingRouter from './routes/listing.route.js';
 import uploadRouter from './routes/upload.route.js';
-import dbConnect from './config/db.js';
 
 dotenv.config();
 
@@ -25,13 +25,40 @@ app.use(
   })
 );
 
-// ---------- Database connection (serverless-safe) ----------
-// Runs before every request. dbConnect() returns the cached connection
-// if it already exists, so this is cheap. If the connection dropped,
-// it re-establishes one. Any failure flows into the global error handler.
+// ---------- Cached DB connection (serverless-safe, inlined) ----------
+let cached = global.mongoose;
+if (!cached) {
+  cached = global.mongoose = { conn: null, promise: null };
+}
+
+async function connectDB() {
+  if (cached.conn) return cached.conn;
+
+  if (!cached.promise) {
+    const opts = {
+      bufferCommands: false,           // fail fast instead of timing out
+      maxPoolSize: 10,
+      serverSelectionTimeoutMS: 8000,  // give Atlas a bit more time
+    };
+    cached.promise = mongoose.connect(process.env.MONGO, opts).then((m) => {
+      console.log('Connected to MongoDB!');
+      return m;
+    });
+  }
+
+  try {
+    cached.conn = await cached.promise;
+  } catch (err) {
+    cached.promise = null;
+    throw err;
+  }
+  return cached.conn;
+}
+
+// Run connectDB() before every request.
 app.use(async (req, res, next) => {
   try {
-    await dbConnect();
+    await connectDB();
     next();
   } catch (err) {
     next(err);
@@ -49,24 +76,17 @@ app.use('/api/auth', authRouter);
 app.use('/api/listing', listingRouter);
 app.use('/api/upload', uploadRouter);
 
-// ---------- 404 handler ----------
+// ---------- 404 ----------
 app.use((req, res) => {
-  res.status(404).json({
-    success: false,
-    statusCode: 404,
-    message: 'Route not found',
-  });
+  res.status(404).json({ success: false, statusCode: 404, message: 'Route not found' });
 });
 
-// ---------- Global error handler (must be last) ----------
+// ---------- Global error handler ----------
 app.use((err, req, res, next) => {
   const statusCode = err.statusCode || 500;
   const message = err.message || 'Internal Server Error';
-  return res.status(statusCode).json({
-    success: false,
-    statusCode,
-    message,
-  });
+  console.error('[error]', err);
+  return res.status(statusCode).json({ success: false, statusCode, message });
 });
 
 // ---------- Serverless export ----------
