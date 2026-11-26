@@ -79,6 +79,7 @@ export default function Profile() {
 
       const res = await fetch(`${API_BASE_URL}/api/upload`, {
         method: 'POST',
+        credentials: 'include',
         body: formDataToSend,
       });
 
@@ -113,6 +114,7 @@ export default function Profile() {
         headers: {
           'Content-Type': 'application/json',
         },
+        credentials: 'include',
         body: JSON.stringify(formData),
       });
       const data = await res.json();
@@ -133,6 +135,7 @@ export default function Profile() {
       dispatch(deleteUserStart());
       const res = await fetch(`${API_BASE_URL}/api/user/delete/${currentUser._id}`, {
         method: 'DELETE',
+        credentials: 'include',
       });
       const data = await res.json();
       if (data.success === false) {
@@ -148,7 +151,9 @@ export default function Profile() {
   const handleSignOut = async () => {
     try {
       dispatch(signOutUserStart());
-      const res = await fetch(`${API_BASE_URL}/api/auth/signout`);
+      const res = await fetch(`${API_BASE_URL}/api/auth/signout`, {
+        credentials: 'include',
+      });
       const data = await res.json();
       if (data.success === false) {
         dispatch(deleteUserFailure(data.message));
@@ -163,7 +168,9 @@ export default function Profile() {
   const handleShowListings = async () => {
     try {
       setShowListingsError(false);
-      const res = await fetch(`${API_BASE_URL}/api/user/listings/${currentUser._id}`);
+      const res = await fetch(`${API_BASE_URL}/api/user/listings/${currentUser._id}`, {
+        credentials: 'include',
+      });
       const data = await res.json();
       if (data.success === false) {
         setShowListingsError(true);
@@ -180,6 +187,7 @@ export default function Profile() {
     try {
       const res = await fetch(`${API_BASE_URL}/api/listing/delete/${listingId}`, {
         method: 'DELETE',
+        credentials: 'include',
       });
       const data = await res.json();
       if (data.success === false) {

@@ -38,6 +38,7 @@ export default function CreateListing() {
       try {
         const res = await fetch(`${API_BASE_URL}/api/upload`, {
           method: 'POST',
+          credentials: 'include',
           body: data,
         });
         const urls = await res.json();
@@ -114,6 +115,7 @@ export default function CreateListing() {
         headers: {
           'Content-Type': 'application/json',
         },
+        credentials: 'include',
         body: JSON.stringify({
           ...formData,
           userRef: currentUser._id,
@@ -121,9 +123,12 @@ export default function CreateListing() {
       });
       const data = await res.json();
       setLoading(false);
-      if (data.success === false) {
-        setError(data.message);
+
+      if (!res.ok || data.success === false) {
+      setError(data.message || 'Could not create listing');
+      return;   // ✅ stop here — do NOT navigate
       }
+
       navigate(`/listing/${data._id}`);
     } catch (error) {
       setError(error.message);

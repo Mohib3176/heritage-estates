@@ -37,10 +37,10 @@ app.use(cookieParser());
 // });
 
 app.use(cors({
-  origin: process.env.CLIENT_URL,
-  methods: ["GET", "POST", "PUT", "DELETE"],
-  credentials: true
-}))
+  origin: process.env.CLIENT_URL?.replace(/\/$/, ''),
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  credentials: true,
+}));
 
 app.use('/api/user', userRouter);
 app.use('/api/auth', authRouter);
